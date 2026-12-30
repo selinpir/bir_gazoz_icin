@@ -1,0 +1,8 @@
+{
+  "name":"pamukkale",
+  "private":true,
+  "type":"module",
+  "scripts":{"voices":"node --env-file-if-exists=.env tools/voices.mjs","dev":"vite","build":"tsc --noEmit --strict --target es2022 --module esnext --moduleResolution bundler --skipLibCheck main.ts && vite build"},
+  "dependencies":{"three":"^0.180.0"},
+  "devDependencies":{"@types/three":"^0.180.0","typescript":"^5.9.3","vite":"^7.2.0"}
+}

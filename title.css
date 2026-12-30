@@ -1,0 +1,49 @@
+#cover {position:fixed;inset:0;z-index:5;background:#142d30 url('/seyir.jpg') 56% center/cover no-repeat;overflow:hidden;color:#fff3cc}
+#cover nav{position:absolute;top:49%;left:5.5%;width:min(39vw,72vh);transform:translateY(-50%);text-align:center}
+#cover h1{margin:0 0 4vh;transform:rotate(-7deg)}
+#cover h1 svg{width:100%;display:block;overflow:visible}
+#cover .options{width:clamp(215px,22vw,325px);max-width:96%;margin:auto;display:grid;gap:clamp(7px,1.35vh,15px)}
+#cover button,#cover fieldset,#titleBack{font:bold clamp(16px,1.4vw,23px) Georgia,serif;border:2px solid #ffe3ab;background:#123838;color:#fff0c7;padding:.62em 1.25em;border-radius:8px;cursor:pointer;box-shadow:0 4px #0b2429;transition:transform .16s,background .16s}
+#cover .primary{background:#ffcf71;color:#163133;border-color:#182d2a;outline:2px solid #ffedd3}
+#cover .primary:before {content:'▶';font: .76em system-ui;margin-right:.7em}
+#cover button:hover,#cover button:focus-visible,#titleBack:hover{transform:translateY(-2px);background:#ac4529;color:#fff6d7}
+#cover fieldset{margin:0 auto;max-width:90%;width:340px;cursor:auto;text-align:left}
+#cover fieldset label{display:flex;align-items:center;justify-content:space-between;gap:1em;font:600 15px system-ui;margin:1em 0}
+#cover fieldset input{accent-color:#ffc974;max-width:55%}
+#cover fieldset button{width:100%;margin:.5em 0;font-size:16px}
+#cover .flight{position:absolute;left:50%;top:26%;width:9%;fill:none;stroke:#383539;stroke-width:1.8;animation:soar 26s ease-in-out alternate infinite}
+@keyframes soar{0%{transform:translate(-75%,5vh) rotate(6deg)}50%{transform:translate(68%,-2vh)}100%{transform:translate(145%,2vh) rotate(-7deg)}}
+#cover .lights{position:absolute;bottom:15%;left:26%;width:49%;animation:glow 4s infinite alternate ease-in-out}
+@keyframes glow{from{opacity:.05}to{opacity:.95}}
+#titleBack{position:absolute;bottom:19px;right:3%;font:600 13px system-ui;z-index:2}
+#help{position:fixed;bottom:14px;left:18px;font-size:12px;color:#fff9dc;text-shadow:0 1px 4px #000;background:#0e3233c7;padding:7px 10px;border-radius:6px}
+#fight label{position:relative;min-height:51px;display:flex;flex-direction:column;justify-content:center;padding:6px 13px 6px 52px;border-radius:9px}
+#fight label:last-child{padding:6px 52px 6px 13px}
+#fight label:after{content:'';position:absolute;top:50%;left:-12px;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;background:url('/faces.jpg') 0 center/800% 100%;border:3px solid #ffe2a1;box-shadow:0 2px 0 #142828}
+#fight label:last-child:after{left:auto;right:-12px;background-position-x:var(--portrait)}
+#fight.locked label:last-child:before{position:absolute;right:-14px;bottom:-10px;z-index:1;background:#143934;padding:2px;border-radius:50%}
+#fight meter{background:#0a2327;border-radius:5px;height:9px;appearance:none;overflow:hidden}
+#fight meter::-webkit-meter-bar{height:9px;border-radius:5px;background:#0a2327}
+#fight meter::-webkit-meter-optimum-value{height:100%;border-radius:5px;background:#80e3b0;transition:width .24s ease-out}
+#fight #enemy::-webkit-meter-optimum-value{background:#ff9772}
+#fight #enemy{transform:scaleX(-1)}
+#fight:not(.finale) #speech{border-radius:12px}
+@media(max-width:640px){
+ #fight label,#fight label:last-child{font-size:11px;padding:5px 6px 5px 32px}
+ #fight label:last-child{padding:5px 32px 5px 6px}
+ #fight label:after{width:34px;height:34px;border-width:2px}
+}
+@media(max-width:840px),(max-aspect-ratio:1/1){
+ #titleBack{top:51px;bottom:auto;font-size:11px;padding:6px 10px}
+}
+@media(max-aspect-ratio:1/1){
+ #cover{background-position:85% center}
+ #cover nav{left:3vw;top:auto;transform:none;bottom:8%;width:min(72vw,51vh)}
+ #cover h1{margin-bottom:3vh}
+ #cover .options{width:80%}
+ #cover .flight{width:19%;left:10%}
+}
+@media(max-height:540px){#cover nav{top:50%;bottom:auto;transform:translateY(-50%);width:min(49vw,69vh)}#cover button{font-size:14px;padding:.42em}#cover h1{margin-bottom:2vh}#cover fieldset label{margin:.45em 0}#cover fieldset:not([hidden])~h1{display:none}}
+@media(prefers-reduced-motion:reduce){#cover .flight,#cover .lights{animation:none}}
+#cover .options[hidden],#cover nav:has(fieldset:not([hidden])) h1{display:none}
+#cover fieldset legend{background:#123838;padding:6px 14px;border-radius:8px}

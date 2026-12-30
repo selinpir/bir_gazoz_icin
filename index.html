@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="tr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bir Gazoz İçin · Denizli</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;overflow:hidden;background:#102d30;font:14px system-ui;color:white}
+main{position:fixed;inset:0;z-index:1;overflow:auto;background:#dbd9ca}
+em{font:600 11px system-ui;letter-spacing:3px;color:#f3ca85}
+#atlas{position:relative;min-height:630px;height:100%;background:#ffedc9;isolation:isolate}
+#atlas:before{content:"";position:absolute;inset:0;background:url('/valley.svg') center/cover;opacity:.75;mix-blend-mode:multiply;z-index:-1}
+#brand{position:absolute;top:1.5%;width:min(39vw,61vh);left:50%;transform:translateX(-50%) rotate(-3deg);pointer-events:none}
+#trail{position:relative;width:min(100%,165vh);height:100%;margin:auto}
+#roads,#stops{position:absolute;inset:0;width:100%;height:100%}
+#roads{overflow:visible;pointer-events:none}
+#roads path{stroke-linecap:round;fill:none;vector-effect:non-scaling-stroke}
+.base{stroke:#523c35;stroke-width:14}
+.road{stroke:#fff4cf;stroke-width:11}
+.marks{stroke:#ce5737;stroke-width:4;stroke-dasharray:6 10}
+.earned{stroke:#28815b;stroke-width:9}
+.earned.drawing{stroke-dasharray:1;animation:draw .75s ease-out both}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+output{position:absolute;z-index:2;top:24px;left:3.3%;display:flex;align-items:center;gap:10px;padding:9px 20px 9px 14px;font:700 21px system-ui;letter-spacing:1px;color:#fff6db;background:#163e38;border:2px solid #ffdb95;border-radius:30px}
+#games{position:absolute;top:24px;right:3.3%;z-index:2;display:flex;gap:8px}
+#games button{border:1px solid #ffdb95;color:#fff6db;background:#163e38;padding:11px 17px;font:600 15px system-ui;border-radius:25px;cursor:pointer}
+#games #newGame{background:#ffdb95;color:#163e38}
+#games button:hover{outline:2px solid #163e38;outline-offset:2px}
+output svg{width:27px;height:27px;fill:#ffd074}
+#stops button{position:absolute;--tilt:-3deg;--size:clamp(144px,min(16vw,26vh),268px);width:var(--size);height:calc(var(--size)*.49);transform:translate(-50%,-50%) rotate(var(--tilt));padding:0;border:0;background:none;color:#183b37;cursor:pointer;font:inherit;outline-offset:9px}
+#stops button:nth-child(even){--tilt:3deg}
+#stops button:nth-child(3n){--tilt:-1deg}
+#stops button:disabled{cursor:default}
+.medal,.caption{position:absolute;left:0;width:100%;background:#fff4d7;border:2px solid #263831;box-shadow:3px 4px #41392855;transition:transform .2s}
+.medal{inset:0;padding:6px 6px 0;border-bottom:0;border-radius:4px 4px 0 0}
+.medal>svg{width:100%;height:100%;display:block;border:1px solid #554d40}
+button:disabled .medal>svg{filter:saturate(.64) sepia(.13)}
+button:enabled:is(:hover,:focus-visible) :is(.medal,.caption){transform:translateY(-5px)}
+#stops .current{z-index:1;--size:clamp(162px,min(18vw,29vh),299px)}
+.current .medal,.current .caption{background:#ffdc82;border-color:#8e3924;box-shadow:4px 5px #953f29}
+.num,.seal{position:absolute;display:grid;place-items:center;border-radius:50%;background:#193b38;color:#fff7db;border:2px solid #fff1cb;outline:1px solid #193b38;width:32px;height:32px}
+.num{top:-10px;left:-9px;font:bold italic 18px Georgia,serif}
+.seal{right:-9px;top:-10px}
+.seal svg{width:17px;height:17px}
+.done .seal{background:#fff5d9;color:#18734f;outline:3px double #18734f;border:2px dashed;width:42px;height:42px;transform:rotate(-14deg)}
+.done .seal svg{width:24px;height:24px}
+.current .seal{width:43px;height:43px;background:#c24832;outline-color:#983823}
+.current .num{background:#a53b27}
+.final .num{width:auto;padding:0 10px;border-radius:24px;font:700 11px system-ui;letter-spacing:1px}
+.caption{top:calc(100% - 1px);padding:8px 4px 11px;border-top:0;border-radius:0 0 4px 4px;text-align:center;text-wrap:balance}
+.caption b{display:block;font:bold clamp(15px,1.25vw,21px)/1.08 Georgia,serif}
+.caption small{display:block;margin-top:4px;color:#824432;font:italic 600 clamp(12px,1vw,16px)/1.13 Georgia,serif}
+.unavailable .seal{background:#53402e}
+button[aria-busy]{cursor:wait}
+.arrive{animation:stamp .35s .55s both}
+@keyframes stamp{from{opacity:.6}to{opacity:1}}
+.arrive .medal,.arrive .caption{animation:arrive .42s .65s ease both}
+@keyframes arrive{0%{transform:scale(.87)}65%{transform:translateY(-6px) scale(1.08)}100%{transform:none}}
+#atlas::after{content:"© OpenStreetMap katkıda bulunanlar · ODbL 1.0";position:absolute;right:0;bottom:0;background:#f5f3e9e6;color:#37483f;font:11px system-ui;padding:3px 7px;pointer-events:none}
+@media(max-width:840px),(max-aspect-ratio:1/1){
+ #atlas{min-height:1070px;padding-top:124px}
+ #brand{top:52px;width:min(85%,350px)}
+ #trail{width:min(100%,690px)}
+ output{font-size:15px;left:3%;top:14px;padding:5px 9px;gap:5px}
+ #games{top:14px;gap:4px}
+ #games button{font-size:12px;padding:8px}
+ output svg{width:22px;height:22px}
+ #stops button{--size:min(39vw,194px)}
+ #stops .current{--size:min(41vw,201px)}
+ .num,.seal{width:26px;height:26px;font-size:14px}
+ .seal svg{height:14px;width:14px}
+ .current .seal{width:31px;height:31px}
+ .caption{padding:6px 4px 9px}
+ .done .seal{width:32px;height:32px}
+ .caption b{font-size:clamp(14px,3vw,17px)}
+ .caption small{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){#atlas *{animation:none;transition:none}}
+aside{position:fixed;bottom:16px;left:16px;padding:10px 14px;background:#142f40b8;border-radius:12px;line-height:1.9;user-select:none;font-size:12px}
+#route:not(:empty){display:block;color:#ffe4af}
+kbd{font:600 12px system-ui;padding:2px 5px;border:1px solid #ffffff80;border-radius:4px}
+a{color:inherit;font-size:10px;opacity:.85}
+canvas{display:block;cursor:grab}canvas:active{cursor:grabbing}
+#fight{position:fixed;inset:18px 4% auto;pointer-events:none;text-align:center}
+#fight div{display:flex;justify-content:space-between;gap:15px}
+#fight label{display:block;background:linear-gradient(110deg,#0b2228ed,#172d33d6);color:#fffbef;padding:9px 15px;border-radius:6px;width:min(42vw,256px);font-size:12px;font-weight:550;text-align:left;box-shadow:0 3px 16px #20262922}
+#fight label:last-child{text-align:right}
+meter{display:block;width:100%;height:12px;margin-top:3px}meter::-webkit-meter-bar{background:#596463;border:0;border-radius:2px}
+meter::-webkit-meter-optimum-value{background:#84c9af}
+#enemy::-webkit-meter-optimum-value{background:#e49c70}
+#fight strong:not([hidden]){display:inline-block;background:#14282edb;color:#fff1d4;border-radius:5px;font-weight:500;padding:8px 13px;position:absolute;left:50%;top:0;transform:translateX(-50%);margin:0;font-size:13px}
+#fight.locked label:last-child:before{content:'◎ ';color:#f5c884}
+#speech{position:fixed;inset:0 auto auto 0;margin:0;width:max-content;max-width:min(320px,calc(100vw - 20px));padding:10px 37px 10px 14px;border-radius:15px;background:#fffaf0;color:#182e31;box-shadow:0 2px 8px #08182640;font:550 15px/1.38 system-ui;text-align:left;text-wrap:pretty}
+#speech::before{content:"";position:absolute;top:100%;left:var(--tip);transform:translateX(-50%);border:8px solid transparent;border-top:10px solid #fffaf0}
+#speech::after{content:"E";position:absolute;right:10px;bottom:11px;border:1px solid #afb9ad;border-radius:5px;color:#42595a;font:600 11px/16px system-ui;width:16px;text-align:center}
+@media(max-width:830px){#fight strong:not([hidden]){position:static;transform:none;margin-top:7px}}
+#attacks:not([hidden]){display:block;color:#ffe2ae}
+
+dialog{width:min(400px,85vw);padding:30px 23px;border:1px solid #86d9bc;border-radius:20px;background:#123437;color:#fff8e9;text-align:center}
+dialog::backdrop{background:#06192780;backdrop-filter:blur(3px)}
+dialog h2{font:normal 32px Georgia,serif;margin:16px 0}
+#fight.finale div{display:none}
+#voiceLevel{display:none}
+#fight.finale #voiceLevel{display:block;position:fixed;left:3%;top:3%;color:#fff;background:#10262eed;padding:7px 11px;border-radius:6px;font-size:13px}
+#skip{pointer-events:auto;cursor:pointer;color:white;background:#10262eed;font:13px system-ui;border:0;border-radius:6px;padding:7px 11px;margin:5px 0 0 auto}
+#skip:not([hidden]){display:block}
+.finale #skip{position:fixed;right:3%;top:3%;margin:0}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:black;opacity:0;transition:opacity .65s}
+body.fade::after{opacity:1;pointer-events:auto}
+#introTitle{position:fixed;inset:0;z-index:2;pointer-events:none;display:grid;place-items:center;opacity:0;color:#fff1d3;font:italic clamp(36px,7vw,98px) Georgia,serif;transition:opacity .5s}
+#introTitle.show{opacity:1}
+dialog input{display:block;width:100%;background:#a3f2ca;color:#113530;padding:12px 18px;font:600 14px system-ui;cursor:pointer;border:0;border-radius:25px;margin:10px 0}
+dialog input[type=submit]{background:transparent;color:inherit;border:1px solid #86d9bc}
+dialog input:hover{filter:brightness(1.12);box-shadow:inset 0 0 0 2px #fff8e9}
+#fight label,aside,dialog{background:#183c37;color:#fff4d7;border:2px solid #ffe2a1;box-shadow:3px 4px #20252166;border-radius:8px}
+#fight label{font:bold 14px Georgia,serif}
+#speech{box-shadow:0 0 0 2px #183c37,3px 4px #183c3766}
+dialog h2{font-weight:bold;font-style:italic}
+dialog input[type=button]{background:#ffda81}
+#badges,#badgeToast{position:fixed;bottom:18px;left:3%;background:#153932;color:#fff5d9;border:2px solid #ffda81;border-radius:13px;z-index:3;padding:10px 15px;font-size:13px}
+#badges summary{font-weight:650;cursor:pointer}
+#badges div{padding:9px 0 2px;font-size:12px}
+#badges b{color:#ffda81;font-size:14px}
+#badgeToast{pointer-events:none;left:50%;bottom:12%;transform:translateX(-50%);white-space:nowrap}
+#album{position:fixed;z-index:1;inset:0;pointer-events:none;display:grid;place-content:center;background:#0814249c;color:#ffeed0;text-align:center}
+#album[hidden]{display:none}
+#album figure{margin:auto;background:#fff2d3;padding:10px 10px 13px;transform:rotate(-3deg);box-shadow:3px 6px 20px #0006;width:min(75vw,80vh,590px);color:#253931;font:italic bold 20px Georgia}
+#album img{width:100%;display:block;margin-bottom:9px}
+#album.old{background:none;justify-content:end;padding-right:3vw;align-content:end;padding-bottom:6vh}
+#album.old figure{width:min(34vw,47vh,410px);font-size:15px}
+#album.old img{filter:sepia(.76) contrast(.83)}
+#album h2{font:italic bold clamp(24px,4vw,54px) Georgia;margin:14px}
+#album section{font:italic 20px/1.6 Georgia;padding:16px}
+#album section b{font:600 12px system-ui;letter-spacing:2px;color:#ffcf81}
+@media(max-width:840px),(max-aspect-ratio:1/1){#badges{position:absolute;top:55px;bottom:auto;padding:6px;font-size:11px}#brand{top:80px;width:min(72%,275px)}#album.old figure{width:48vw}}
+</style>
+<link rel="stylesheet" href="/title.css">
+<section id="cover" aria-label="Başlangıç">
+<svg class="flight" viewBox="0 0 160 78" aria-hidden="true"><path d="M3 21q11-2 17 6q4-8 14-9M45 44q13 0 21 10q4-10 20-13M114 14q7 1 11 6q4-7 12-8M109 62q6-1 10 4q3-5 10-6"/></svg>
+<svg class="lights" viewBox="0 0 500 138" fill="#ffdf89" aria-hidden="true"><circle cx="29" cy="35" r="1.8"/><circle cx="171" cy="69" r="1.6"/><circle cx="192" cy="73" r="1.3"/><circle cx="287" cy="55" r="2"/><circle cx="322" cy="95" r="1.5"/><circle cx="428" cy="51" r="1.6"/></svg>
+<nav aria-label="Ana menü">
+<h1 aria-label="Bir Gazoz İçin"><svg viewBox="0 0 460 285" aria-hidden="true">
+<g font-family="Georgia,serif" font-weight="bold" font-style="italic" stroke-linejoin="round" text-anchor="middle">
+<g id="wordmark"><text x="177" y="77" font-size="88">Bir</text><text x="228" y="191" font-size="164" textLength="422" lengthAdjust="spacingAndGlyphs">Gazoz</text><text x="285" y="278" font-size="96">İçin</text></g>
+<use href="#wordmark" stroke="#102f30" stroke-width="19" fill="#102f30" y="8"/>
+<use href="#wordmark" stroke="#153331" stroke-width="16" fill="#153331"/>
+<use href="#wordmark" stroke="#b04229" stroke-width="4" fill="#b04229" y="5"/>
+<use href="#wordmark" fill="#fff0be"/>
+</g>
+<g stroke-linecap="round" stroke-width="7" stroke="#b3412c" fill="none"><path d="M68 37l17 17M48 68l27 5M95 17l8 21"/></g>
+<path d="M35 226Q92 202 191 213Q104 219 39 237Z" fill="#ffcd6e" stroke="#123132" stroke-width="5"/>
+<g transform="translate(299 6) rotate(20) scale(.86)" stroke="#163e38" stroke-width="5" stroke-linejoin="round"><path fill="#298465" d="M2 5h19v31l10 15v38q-20 7-40 0V51L2 36Z"/><path fill="#e95d38" d="M0 0h23l2 10H-2Z"/><path fill="#fff1c4" d="M-9 55H31V79H-9Z"/><path fill="#cc5034" stroke="none" d="m14 56-13 14h8l-2 8 15-16h-9Z"/></g>
+</svg></h1>
+<div class="options"><button id="start">Yeni oyun</button><button id="continue">Devam et</button><button id="preferences">Ayarlar</button></div>
+<fieldset hidden><legend>Ayarlar</legend><label>Ses <input type="range" min="0" max="100" step="10" id="volume"></label><label>Müzik <input id="music" type="checkbox" checked></label><label>Rehberi açık tut <input id="pin" type="checkbox"></label><button id="done">Geri dön</button></fieldset>
+</nav></section>
+
+<main hidden aria-label="Bölüm haritası"><div id="atlas">
+<svg id="brand" viewBox="0 0 490 112" role="img" aria-label="Bir Gazoz İçin">
+<g transform="rotate(-17 53 60)" stroke="#163e38" stroke-width="3" stroke-linejoin="round">
+<path fill="#298465" d="M43 13h20l1 29q0 5 10 15l1 38q-1 9-22 9t-22-9l1-38q10-10 10-15Z"/>
+<path fill="#e75a37" d="M41 7h24l2 9H39Z"/><path fill="#fff1c4" d="M31 60q22 5 44 0v27q-22 5-44 0Z"/>
+<path fill="#e75a37" stroke="none" d="m55 63-13 14h9l-3 10 16-16h-10Z"/>
+<path stroke="#fff1c4" stroke-linecap="round" d="M49 23v17m-3 8-6 8"/>
+</g>
+<path d="M10 34 2 30m13-11L9 12m61 10 9-9m-3 23 12-3" stroke="#aa422b" stroke-width="5" stroke-linecap="round"/>
+<g font-family="Georgia,serif" font-size="68" font-weight="bold" font-style="italic" stroke-linejoin="round" paint-order="stroke">
+<text x="96" y="82" textLength="380" lengthAdjust="spacingAndGlyphs" stroke="#163e38" stroke-width="13" fill="#163e38">Bir Gazoz İçin</text>
+<text x="96" y="76" textLength="380" lengthAdjust="spacingAndGlyphs" stroke="#fff3cf" stroke-width="10" fill="#163e38">Bir <tspan fill="#b9432c">Gazoz</tspan> İçin</text>
+</g></svg>
+<output aria-label="Tamamlanan bölümler"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h14v2h4v3c0 4-3 6-6 6a7 7 0 0 1-4 3v3h4v3H7v-3h4v-3a7 7 0 0 1-4-3C4 13 1 11 1 7V4h4zm0 4H3v1q0 3 3 4zm14 0-1 5q3-1 3-4V6z" fill-rule="evenodd"/><path fill="#955c2c" d="m12 4 1.3 2.8 3 .3-2.1 2 .6 3-2.8-1.5-2.8 1.5.6-3-2.1-2 3-.3z"/></svg><span>0/7</span></output>
+<div id="games"><button id="resume" hidden>Önceki kayıt</button><button id="newGame">Yeni oyun</button></div>
+<div id="trail"><svg id="roads" aria-hidden="true" viewBox="0 0 1000 1000" preserveAspectRatio="none"></svg><nav aria-label="Bölümler" id="stops"></nav></div>
+</div><button id="titleBack">Ana menü</button><details id="badges"></details></main>
+<div id="badgeToast" role="status" hidden></div><div id="album" hidden></div>
+<div id="introTitle">Bir Gazoz İçin</div>
+<dialog aria-labelledby="victory"><em>✓ KAZANDIN</em><h2 id="victory"></h2><form method="dialog"><input type="submit" value="Gezmeye devam et"><input type="button" id="nextStage" value="Diğer aşamaya geç"></form></dialog>
+<div id="fight" hidden><div><label><span></span><meter min="0" max="100"></meter></label><label><span></span><meter id="enemy" min="0"></meter></label></div><strong hidden></strong><span id="voiceLevel">M · Ses　− / +</span><p id="speech" role="status" hidden></p><button hidden id="skip">Atla · Enter</button></div>
+<div id="help" hidden><kbd>H</kbd> Kontroller</div><aside hidden><kbd>H</kbd> Gizle<br><span id="attacks" hidden><kbd>Sol</kbd> Kombo　 <kbd>Sağ</kbd> Ağır　 <kbd>Q</kbd> Kaçın<br><kbd>F</kbd> Hedef kilidi　 <kbd>M</kbd> <span id="sound">Ses açık</span>　− / +</span><span id="route"></span><kbd>W A S D</kbd> Yürü　 <kbd>Shift</kbd> Koş　 <kbd>Space</kbd> Zıpla<br><kbd>Fare</kbd> Sürükle ve bak　 <kbd>Esc</kbd> Menü<br>
+<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap katkıda bulunanlar</a></aside>
+<script type="module" src="/main.ts"></script>
+</html>
+
